@@ -10,6 +10,7 @@ function BookList({ books, onDelete, onToggleRead }) {
           <div className="book-info">
             <strong>{book.title}</strong>
             <span className="author">{book.author}</span>
+            <span className="genre">{book.genre}</span>
             {book.year && <span className="year">({book.year})</span>}
           </div>
           <div className="book-actions">

@@ -1,20 +1,21 @@
 import { useState } from 'react';
 
 function BookForm({ onAdd }) {
-  const [form, setForm] = useState({ title: '', author: '', year: '' });
+  const [form, setForm] = useState({ title: '', genre:'', author: '', year: '' });
 
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!form.title.trim() || !form.author.trim()) return;
+    if (!form.title.trim() || !form.genre.trim() || !form.author.trim()) return;
     onAdd({
       title: form.title,
+      genre: form.genre,
       author: form.author,
       year: form.year ? Number(form.year) : undefined,
     });
-    setForm({ title: '', author: '', year: '' });   // tyhjennä lomake
+    setForm({ title: '', genre:'', author: '', year: '' });   // tyhjennä lomake
   };
 
   return (
@@ -23,6 +24,13 @@ function BookForm({ onAdd }) {
         name="title"
         placeholder="Kirjan nimi *"
         value={form.title}
+        onChange={handleChange}
+        required
+      />
+        <input
+        name="genre"
+        placeholder="Kirjan genre *"
+        value={form.genre}
         onChange={handleChange}
         required
       />

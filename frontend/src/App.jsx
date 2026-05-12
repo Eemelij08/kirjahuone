@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+/* import { useState, useEffect } from 'react';
 import BookForm from './components/BookForm';
 import BookList from './components/BookList';
 import './App.css';
@@ -72,3 +72,48 @@ function App() {
 }
 
 export default App;
+*/
+
+import { useAuth } from './context/AuthContext';
+import LoginForm from './components/LoginForm';
+
+function App() {
+  const { token, user, logout } = useAuth();
+
+  // Lisätään Authorization-header kaikkiin kirjoituspyyntöihin
+  const authFetch = (url, options = {}) =>
+    fetch(url, {
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...options.headers,
+      },
+    });
+
+  // Jos ei ole kirjautunut, näytetään kirjautumislomake
+  if (!token) {
+    return (
+      <div className="app">
+        <h1>📚 Kirjahuone</h1>
+        <LoginForm onSuccess={() => {}} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="app">
+      <div className="app-header">
+        <h1>📚 Kirjahuone</h1>
+        <div>
+          Kirjautunut: <strong>{user?.username}</strong>
+          <button onClick={logout} className="btn-logout">Kirjaudu ulos</button>
+        </div>
+      </div>
+      {/* BookForm ja BookList käyttävät authFetch:iä */}
+      <BookForm onAdd={addBook} />
+      <BookList books={books} onDelete={deleteBook} onToggleRead={toggleRead}
+                currentUserId={user?.id} />
+    </div>
+  );
+}
